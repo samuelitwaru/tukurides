@@ -1,0 +1,117 @@
+{% extends 'portal/base.html' %}
+{% load portal_tags %}
+
+{% block title %}Passengers — TukuRides Admin{% endblock %}
+{% block page_title %}Passengers{% endblock %}
+
+{% block header_actions %}
+  <a href="{% url 'portal:passenger_create' %}"
+     class="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium px-4 py-2 rounded-lg transition-colors">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+    </svg>
+    Add Passenger
+  </a>
+{% endblock %}
+
+{% block content %}
+
+  <!-- Filter bar -->
+  <form method="get" class="bg-white border border-slate-200 rounded-xl p-4 mb-5 flex flex-wrap gap-3 items-end">
+    <div class="flex-1 min-w-48">
+      <label class="block text-xs font-medium text-slate-500 mb-1">Search</label>
+      <input type="text" name="q" value="{{ q }}" placeholder="Name or phone…"
+             class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"/>
+    </div>
+    <div class="w-44">
+      <label class="block text-xs font-medium text-slate-500 mb-1">OTP Verified</label>
+      <select name="otp_verified"
+              class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+        <option value="">All</option>
+        <option value="1" {% if verified_filter == '1' %}selected{% endif %}>Yes</option>
+        <option value="0" {% if verified_filter == '0' %}selected{% endif %}>No</option>
+      </select>
+    </div>
+    <button type="submit"
+            class="bg-slate-800 hover:bg-slate-700 text-white text-sm font-medium px-4 py-2 rounded-lg transition-colors">
+      Filter
+    </button>
+    {% if q or verified_filter %}
+      <a href="{% url 'portal:passenger_list' %}"
+         class="text-sm text-slate-500 hover:text-slate-800 py-2 transition-colors">Clear</a>
+    {% endif %}
+  </form>
+
+  <!-- Table -->
+  <div class="bg-white border border-slate-200 rounded-xl overflow-hidden">
+    <table class="w-full text-sm">
+      <thead class="bg-slate-50 border-b border-slate-200">
+        <tr>
+          <th class="text-left px-4 py-3 font-medium text-slate-500">
+            <a href="{% sort_url 'user__name' %}" class="inline-flex items-center gap-1 hover:text-slate-800">
+              Name {% sort_icon 'user__name' %}
+            </a>
+          </th>
+          <th class="text-left px-4 py-3 font-medium text-slate-500">
+            <a href="{% sort_url 'user__phone' %}" class="inline-flex items-center gap-1 hover:text-slate-800">
+              Phone {% sort_icon 'user__phone' %}
+            </a>
+          </th>
+          <th class="text-left px-4 py-3 font-medium text-slate-500">
+            <a href="{% sort_url 'otp_verified' %}" class="inline-flex items-center gap-1 hover:text-slate-800">
+              OTP Verified {% sort_icon 'otp_verified' %}
+            </a>
+          </th>
+          <th class="text-left px-4 py-3 font-medium text-slate-500">
+            <a href="{% sort_url 'otp_expires_at' %}" class="inline-flex items-center gap-1 hover:text-slate-800">
+              OTP Expires {% sort_icon 'otp_expires_at' %}
+            </a>
+          </th>
+          <th class="px-4 py-3"></th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-100">
+        {% for passenger in passengers %}
+        <tr class="hover:bg-slate-50 transition-colors">
+          <td class="px-4 py-3 font-medium text-slate-800">{{ passenger.user.name }}</td>
+          <td class="px-4 py-3 font-mono text-slate-600">{{ passenger.user.phone }}</td>
+          <td class="px-4 py-3">
+            {% if passenger.otp_verified %}
+              <span class="inline-flex items-center gap-1.5 text-emerald-700 text-xs font-medium">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Yes
+              </span>
+            {% else %}
+              <span class="inline-flex items-center gap-1.5 text-slate-400 text-xs font-medium">
+                <span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span>No
+              </span>
+            {% endif %}
+          </td>
+          <td class="px-4 py-3 text-slate-500">
+            {% if passenger.otp_expires_at %}{{ passenger.otp_expires_at|date:"Y-m-d H:i" }}{% else %}—{% endif %}
+          </td>
+          <td class="px-4 py-3 text-right">
+            <div class="inline-flex items-center gap-2">
+              <a href="{% url 'portal:passenger_update' passenger.pk %}"
+                 class="text-xs font-medium text-indigo-600 hover:text-indigo-800 transition-colors">Edit</a>
+              <span class="text-slate-300">|</span>
+              <a href="{% url 'portal:passenger_delete' passenger.pk %}"
+                 class="text-xs font-medium text-red-500 hover:text-red-700 transition-colors">Delete</a>
+            </div>
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="5" class="px-4 py-12 text-center text-slate-400 text-sm">
+            No passengers found.
+            {% if q or verified_filter %}<a href="{% url 'portal:passenger_list' %}" class="text-indigo-600 hover:underline ml-1">Clear filters</a>{% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <div class="px-4 py-3 border-t border-slate-100 text-xs text-slate-400">
+      {{ passengers.count }} record{{ passengers.count|pluralize }}
+    </div>
+  </div>
+
+{% endblock %}

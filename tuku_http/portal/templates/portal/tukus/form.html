@@ -1,0 +1,86 @@
+{% extends 'portal/base.html' %}
+
+{% block title %}{{ title }} — TukuRides Admin{% endblock %}
+{% block page_title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl">
+  <div class="bg-white border border-slate-200 rounded-xl p-6">
+    <form method="post" novalidate>
+      {% csrf_token %}
+
+      <div class="grid grid-cols-2 gap-4 mb-4">
+
+        <div class="col-span-2">
+          <label class="block text-sm font-medium text-slate-700 mb-1">Rider</label>
+          {{ form.rider }}
+          {% if form.rider.errors %}
+            <p class="mt-1 text-xs text-red-500">{{ form.rider.errors.0 }}</p>
+          {% endif %}
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1">Type</label>
+          {{ form.type }}
+          {% if form.type.errors %}
+            <p class="mt-1 text-xs text-red-500">{{ form.type.errors.0 }}</p>
+          {% endif %}
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1">Plate Number</label>
+          {{ form.plate_number }}
+          {% if form.plate_number.errors %}
+            <p class="mt-1 text-xs text-red-500">{{ form.plate_number.errors.0 }}</p>
+          {% endif %}
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1">Make</label>
+          {{ form.make }}
+          {% if form.make.errors %}
+            <p class="mt-1 text-xs text-red-500">{{ form.make.errors.0 }}</p>
+          {% endif %}
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1">Model</label>
+          {{ form.model }}
+          {% if form.model.errors %}
+            <p class="mt-1 text-xs text-red-500">{{ form.model.errors.0 }}</p>
+          {% endif %}
+        </div>
+
+        <div class="col-span-2">
+          <label class="block text-sm font-medium text-slate-700 mb-1">Photo URL <span class="text-slate-400 font-normal">(optional)</span></label>
+          {{ form.photo_url }}
+          {% if form.photo_url.errors %}
+            <p class="mt-1 text-xs text-red-500">{{ form.photo_url.errors.0 }}</p>
+          {% endif %}
+        </div>
+
+        <div class="col-span-2 flex items-center gap-3">
+          {{ form.is_available }}
+          <label class="text-sm font-medium text-slate-700">Mark as available</label>
+          {% if form.is_available.errors %}
+            <p class="text-xs text-red-500">{{ form.is_available.errors.0 }}</p>
+          {% endif %}
+        </div>
+
+      </div>
+
+      <div class="flex items-center gap-3 pt-2 border-t border-slate-100">
+        <button type="submit"
+                class="bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium px-5 py-2 rounded-lg transition-colors">
+          {% if tuku %}Save changes{% else %}Create Tuku{% endif %}
+        </button>
+        <a href="{% url 'portal:tuku_list' %}"
+           class="text-sm text-slate-500 hover:text-slate-800 transition-colors">
+          Cancel
+        </a>
+      </div>
+
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends 'portal/base.html' %}
+
+{% block title %}Delete Payment Method — TukuRides Admin{% endblock %}
+{% block page_title %}Delete Payment Method{% endblock %}
+
+{% block content %}
+<div class="max-w-md">
+  <div class="bg-white border border-slate-200 rounded-xl p-6">
+
+    <div class="flex items-start gap-4 mb-6">
+      <div class="flex-shrink-0 w-10 h-10 rounded-full bg-red-100 flex items-center justify-center">
+        <svg class="w-5 h-5 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
+        </svg>
+      </div>
+      <div>
+        <h2 class="text-base font-semibold text-slate-800">Are you sure?</h2>
+        <p class="text-sm text-slate-500 mt-1">
+          This will permanently delete this payment method. This action cannot be undone.
+        </p>
+      </div>
+    </div>
+
+    <div class="bg-slate-50 border border-slate-200 rounded-lg px-4 py-3 mb-6 text-sm space-y-1.5">
+      <div class="flex justify-between">
+        <span class="text-slate-500">Passenger</span>
+        <span class="font-medium text-slate-800">{{ payment_method.passenger.user.name }}</span>
+      </div>
+      <div class="flex justify-between">
+        <span class="text-slate-500">Type</span>
+        <span class="text-slate-700">{{ payment_method.get_type_display }}</span>
+      </div>
+      <div class="flex justify-between">
+        <span class="text-slate-500">Account Number</span>
+        <span class="font-mono text-slate-700">{{ payment_method.account_number }}</span>
+      </div>
+      <div class="flex justify-between">
+        <span class="text-slate-500">Default</span>
+        <span class="text-slate-700">{% if payment_method.is_default %}Yes{% else %}No{% endif %}</span>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <form method="post">
+        {% csrf_token %}
+        <button type="submit"
+                class="bg-red-600 hover:bg-red-500 text-white text-sm font-medium px-5 py-2 rounded-lg transition-colors">
+          Yes, delete
+        </button>
+      </form>
+      <a href="{% url 'portal:payment_method_list' %}"
+         class="text-sm text-slate-500 hover:text-slate-800 transition-colors">Cancel</a>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

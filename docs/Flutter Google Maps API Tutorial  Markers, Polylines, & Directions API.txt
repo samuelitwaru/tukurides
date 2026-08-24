@@ -1,0 +1,301 @@
+00:01 hey everyone today i'm going to teach
+you how to add google maps to your
+00:05 flutter apps
+i'll go over how to add map markers
+00:08 create info windows
+make http requests to the google
+00:12 directions api for route information
+display polylines and animate the map
+00:21 [Music]
+camera
+00:36 before we get started make sure to smash
+that like button and subscribe
+00:39 as it really helps out the channel if
+you want to learn how to build real
+00:43 world apps with flutter check out my
+courses on launchclub.io
+00:47 and with that let's get started in a new
+project
+00:50 let's add the necessary packages first
+we have dio
+00:54 which lets us send http requests to the
+google directions api for route
+00:58 information
+next we have flutter polyline points
+01:01 which lets us decode plyolan strings
+into the latitude and longitude points
+01:05 necessary to display the route
+and the last package of course is google
+01:09 maps flutter to display a map to our
+users
+01:13 to use google maps we need an api key
+from the google console
+01:17 you can get one by heading over to this
+link creating a project
+01:20 and generating an api key in the api
+library
+01:24 you have to enable the maps sdk for ios
+and maps sdk for android
+01:29 while you're here you should also enable
+the directions api
+01:34 now let's go into our main android
+manifest in the android folder
+01:38 and add a couple of lines specifying our
+google maps api key
+01:44 for ios you have to open up the ios
+folder in xcode
+01:47 and go into the app delegate at the top
+let's import google maps and then inside
+01:53 of the application function
+add the line gms services dot provide
+01:57 api key
+with your api key
+02:02 inside main.dart we can add some code to
+display our map
+02:06 create a stateful map screen widget
+and return a scaffold with the body of
+02:10 google map
+we have to specify the initial camera
+02:14 position which i'll make a static
+variable for
+02:18 these are the coordinates of san
+francisco
+02:21 zoom is the zoom level of the camera the
+lower the number the less zoomed in the
+02:25 map camera is
+the maximum level is usually 21
+02:29 depending on the location
+let's set the initial camera position to
+02:34 initial camera position
+and disable the my location button and
+02:38 the zoom controls as we won't be using
+them
+02:42 when we run the app the map appears
+02:46 now we want to add a floating action
+button that centers the map camera on
+02:50 san francisco
+to do this we need to add a google map
+02:53 controller variable
+don't forget to dispose it in the
+02:57 dispose method
+instead of instantiating a google map
+03:00 controller like a scroll controller
+the google map widget has an on map
+03:04 created callback with a controller that
+we can assign to our variable
+03:09 we can then create a floating action
+button that has a center icon
+03:12 and the on pressed calls the animate
+camera method to move the camera to our
+03:16 initial camera position
+we also should change the material apps
+03:20 primary color to white
+and hide the debug banner
+03:25 tapping on the floating action button
+animates the camera back to the original
+03:31 position
+taking a look at the ui we can see we
+03:34 have two markers
+the origin and the destination when the
+03:38 user long presses on the map
+we set the origin marker the next long
+03:42 press sets the destination marker
+right under google map controller we'll
+03:48 add the two markers
+note that these are null at first which
+03:52 means we won't display them
+until the user selects the marker
+03:55 positions
+03:57 the google map widget takes in a
+parameter called markers that takes in
+04:01 a set of markers we can create an empty
+set and use collection ifs
+04:05 to only add the origin and destination
+markers if they are not null
+04:10 to add long press functionality we can
+add onlong press
+04:13 which gives a lot long position
+so let's make a private method called
+04:18 add marker and create this below our
+main method
+04:23 if the origin is not set or both the
+origin and destination are set
+04:27 then we want to set the origin marker
+this means that we know the origin must
+04:31 be set in the else block
+so it's safe to define the destination
+04:34 marker
+we call setstate to update our ui and
+04:38 instantiate our origin marker
+every marker needs a unique marker id
+04:45 we can add an info window with the title
+origin this displays an info window when
+04:49 the user taps on the marker
+you can also define a subtitle snippet
+04:54 and on tap for the window
+by default the marker color is red but
+04:59 we want to set it to green using a
+bitmap descriptor
+05:03 the position is set to the past in that
+long
+05:07 then we just reset the destination
+marker by setting it to null
+05:12 in the else block we define a
+destination marker similar to our origin
+05:15 marker with the color set to blue
+05:19 and that's all we have to do to add
+markers when we long press on the map
+05:23 tapping on a marker displays the info
+window
+05:30 now let's add an app bar scaffold has an
+app bar
+05:33 with google maps as the title text and
+two text button actions that animate the
+05:37 camera to the corresponding position
+i define tilt which will angle the
+05:41 camera when animates to the position
+05:45 we only want to show the text button if
+its marker is present
+05:49 let's do the same for the destination
+button
+05:53 when we tap on the buttons our camera
+animates nicely
+06:00 our next task is to fetch information
+about the route between our origin
+06:04 and destination using google's
+directions api
+06:07 create a directionsrepository.dart file
+that contains the class directions
+06:11 repository
+06:14 we'll instantiate a do client using our
+constructor and also add the base url
+06:18 for the api
+notice how we specify json to make sure
+06:22 that all of our requests have json
+responses
+06:26 now create an asynchronous method called
+getdirections that takes in the origin
+06:30 and destinations coordinates and returns
+the future directions
+06:34 we'll define our directions model in a
+bit
+06:37 to make the get requests with the
+necessary parameters we can use do.get
+06:42 and pass in our origins coordinates and
+destinations coordinates
+06:46 we also have to pass in our google api
+key which i'll define in a separate file
+06:50 called.m.dart
+06:54 remember to import the file at the top
+of the directions repository
+06:59 once the get request is completed we
+check if the response is successful
+07:03 and then return directions.from map
+response.data
+07:07 this factory constructor will be part of
+our directions model and convert the
+07:10 response data of type map string dynamic
+into directions note that i'm not doing
+07:16 any error handling here for simplicity
+i'm just returning null
+07:22 let's create our directions model in a
+new file
+07:25 we have class directions this has a lot
+long bounds to allow us to center the
+07:29 camera
+on the origin and destination a list of
+07:32 point lot longs to draw our polyline
+the total distance as a string and the
+07:37 total duration as a string
+our factory constructor takes in map
+07:41 string dynamic
+if we take a look at the json blob we
+07:45 can see that the routes key
+contains all the information we need
+07:51 first check if a route is not available
+and then get the route information if it
+07:54 is
+next we can create our lat long bounds
+07:58 using the northeast and southwest
+coordinates
+08:02 distance and duration are already
+calculated for us so we can grab the
+08:06 string versions of each
+finally we can return our directions
+08:11 model by passing in the corresponding
+values
+08:14 here we use the polyline points package
+to decode the overview polyline
+08:18 passed back in the json if you want to
+get the written directions for each leg
+08:22 of the route
+you can parse them by iterating over the
+08:25 steps and accessing the html
+instructions key
+08:30 import the directions model into the
+directions repository
+08:36 in our map screen we need to add a
+directions variable called info
+08:41 after we set our destination marker we
+want to request the directions info from
+08:45 the api using our directions repository
+this means our add marker method has to
+08:49 be asynchronous as we need to await a
+future
+08:52 then we update our state and set info to
+directions
+08:58 we should also set info to null when the
+user selects the origin
+09:03 after user selects an origin and
+destination we want to animate the
+09:06 camera to the
+long balance of our directions model go
+09:10 to the floating action button and
+animate the camera to the lat long
+09:13 bounds with a padding of 100
+only if the info is not equal to null
+09:17 this way
+if the user doesn't have any route info
+09:20 we just center the camera on san
+francisco
+09:25 displaying the distance and duration
+container on top of the map is simple
+09:28 wrap the google map widget in a stack
+widget with alignment center
+09:35 if info is not equal to null then we
+display a container position 20.0 from
+09:39 the top
+the container has a border radius and
+09:42 box shadow
+the child is a text widget with a total
+09:46 distance and total duration text
+the google maps widget has a polylines
+09:52 parameter which is a set of polylines
+if info is not equal to null we know our
+09:57 list of point lat longs is present
+we create a polyline with a unique
+10:01 polyline id
+set the color to red width to five
+10:06 and points is a list of lat long points
+10:13 when we run our app we see that all of
+our features are working as intended
+10:18 our direction info is displayed when we
+long press to add the origin
+10:21 and destination markers tapping on the
+text buttons
+10:24 and floating action button animates the
+10:31 map
+and tapping on either marker opens up an
+10:35 info window
+10:38 if the api fails to return route info
+the app doesn't show any route info
+10:42 and still continues to function
+and that's all for this video for more
+10:47 content like this remember to like
+comment and subscribe if you're
+10:51 interested in learning how to build
+complete flutter apps with the back end
+10:55 you can check out my full flutter
+courses on launch club.io
+10:59 thanks for watching and i'll see you in
+the next one

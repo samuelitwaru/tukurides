@@ -1,0 +1,165 @@
+{% comment %}
+EAC phone-code selector — reusable include.
+Variables (all optional):
+  dark        — boolean; enables dark-slate theme (login page)
+  initial     — starting dial code string, e.g. "+256" (default Uganda)
+  field_name  — <input> name attribute (default "phone_code")
+{% endcomment %}
+{% with sel=initial|default:"+256" fname=field_name|default:"phone_code" %}
+
+<div class="relative eac-phone-select">
+
+  <!-- Trigger button -->
+  <button type="button"
+    class="eac-trigger w-full flex items-center gap-2 border rounded-lg px-3 py-2 text-sm
+           focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent
+           {% if dark %}bg-slate-800 border-slate-700 text-white{% else %}bg-white border-slate-300 text-slate-800{% endif %}"
+    aria-haspopup="listbox" aria-expanded="false">
+    <span class="eac-sel-flag text-lg leading-none w-6 text-center"></span>
+    <span class="eac-sel-code font-medium tabular-nums"></span>
+    <svg class="ml-auto w-4 h-4 flex-shrink-0 opacity-50 transition-transform duration-150 eac-chevron"
+         fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+    </svg>
+  </button>
+
+  <!-- Dropdown -->
+  <ul role="listbox"
+    class="eac-dropdown hidden absolute z-50 left-0 mt-1 w-48 rounded-xl shadow-xl border py-1 overflow-auto max-h-72
+           {% if dark %}bg-slate-800 border-slate-700{% else %}bg-white border-slate-200{% endif %}">
+
+    <li role="option" tabindex="0" data-code="+256" data-flag="🇺🇬" data-name="Uganda"
+        class="eac-option flex items-center gap-3 px-3 py-2 cursor-pointer text-sm
+               {% if dark %}text-slate-200 hover:bg-slate-700{% else %}text-slate-800 hover:bg-indigo-50{% endif %}">
+      <span class="text-lg leading-none w-6 text-center">🇺🇬</span>
+      <span class="flex-1">Uganda</span>
+      <span class="tabular-nums {% if dark %}text-slate-400{% else %}text-slate-400{% endif %}">+256</span>
+    </li>
+
+    <li role="option" tabindex="0" data-code="+254" data-flag="🇰🇪" data-name="Kenya"
+        class="eac-option flex items-center gap-3 px-3 py-2 cursor-pointer text-sm
+               {% if dark %}text-slate-200 hover:bg-slate-700{% else %}text-slate-800 hover:bg-indigo-50{% endif %}">
+      <span class="text-lg leading-none w-6 text-center">🇰🇪</span>
+      <span class="flex-1">Kenya</span>
+      <span class="tabular-nums {% if dark %}text-slate-400{% else %}text-slate-400{% endif %}">+254</span>
+    </li>
+
+    <li role="option" tabindex="0" data-code="+255" data-flag="🇹🇿" data-name="Tanzania"
+        class="eac-option flex items-center gap-3 px-3 py-2 cursor-pointer text-sm
+               {% if dark %}text-slate-200 hover:bg-slate-700{% else %}text-slate-800 hover:bg-indigo-50{% endif %}">
+      <span class="text-lg leading-none w-6 text-center">🇹🇿</span>
+      <span class="flex-1">Tanzania</span>
+      <span class="tabular-nums {% if dark %}text-slate-400{% else %}text-slate-400{% endif %}">+255</span>
+    </li>
+
+    <li role="option" tabindex="0" data-code="+250" data-flag="🇷🇼" data-name="Rwanda"
+        class="eac-option flex items-center gap-3 px-3 py-2 cursor-pointer text-sm
+               {% if dark %}text-slate-200 hover:bg-slate-700{% else %}text-slate-800 hover:bg-indigo-50{% endif %}">
+      <span class="text-lg leading-none w-6 text-center">🇷🇼</span>
+      <span class="flex-1">Rwanda</span>
+      <span class="tabular-nums {% if dark %}text-slate-400{% else %}text-slate-400{% endif %}">+250</span>
+    </li>
+
+    <li role="option" tabindex="0" data-code="+257" data-flag="🇧🇮" data-name="Burundi"
+        class="eac-option flex items-center gap-3 px-3 py-2 cursor-pointer text-sm
+               {% if dark %}text-slate-200 hover:bg-slate-700{% else %}text-slate-800 hover:bg-indigo-50{% endif %}">
+      <span class="text-lg leading-none w-6 text-center">🇧🇮</span>
+      <span class="flex-1">Burundi</span>
+      <span class="tabular-nums {% if dark %}text-slate-400{% else %}text-slate-400{% endif %}">+257</span>
+    </li>
+
+    <li role="option" tabindex="0" data-code="+211" data-flag="🇸🇸" data-name="South Sudan"
+        class="eac-option flex items-center gap-3 px-3 py-2 cursor-pointer text-sm
+               {% if dark %}text-slate-200 hover:bg-slate-700{% else %}text-slate-800 hover:bg-indigo-50{% endif %}">
+      <span class="text-lg leading-none w-6 text-center">🇸🇸</span>
+      <span class="flex-1">South Sudan</span>
+      <span class="tabular-nums {% if dark %}text-slate-400{% else %}text-slate-400{% endif %}">+211</span>
+    </li>
+
+    <li role="option" tabindex="0" data-code="+243" data-flag="🇨🇩" data-name="DR Congo"
+        class="eac-option flex items-center gap-3 px-3 py-2 cursor-pointer text-sm
+               {% if dark %}text-slate-200 hover:bg-slate-700{% else %}text-slate-800 hover:bg-indigo-50{% endif %}">
+      <span class="text-lg leading-none w-6 text-center">🇨🇩</span>
+      <span class="flex-1">DR Congo</span>
+      <span class="tabular-nums {% if dark %}text-slate-400{% else %}text-slate-400{% endif %}">+243</span>
+    </li>
+
+    <li role="option" tabindex="0" data-code="+252" data-flag="🇸🇴" data-name="Somalia"
+        class="eac-option flex items-center gap-3 px-3 py-2 cursor-pointer text-sm
+               {% if dark %}text-slate-200 hover:bg-slate-700{% else %}text-slate-800 hover:bg-indigo-50{% endif %}">
+      <span class="text-lg leading-none w-6 text-center">🇸🇴</span>
+      <span class="flex-1">Somalia</span>
+      <span class="tabular-nums {% if dark %}text-slate-400{% else %}text-slate-400{% endif %}">+252</span>
+    </li>
+
+  </ul>
+
+  <!-- Hidden input submitted with the form -->
+  <input type="hidden" name="{{ fname }}" class="eac-hidden-input" value="{{ sel }}">
+
+</div>
+
+<script>
+(function () {
+  // Guard: initialise each un-initialised .eac-phone-select on the page.
+  document.querySelectorAll('.eac-phone-select:not([data-eac-ready])').forEach(function (root) {
+    root.setAttribute('data-eac-ready', '1');
+
+    var trigger   = root.querySelector('.eac-trigger');
+    var dropdown  = root.querySelector('.eac-dropdown');
+    var hiddenIn  = root.querySelector('.eac-hidden-input');
+    var selFlag   = root.querySelector('.eac-sel-flag');
+    var selCode   = root.querySelector('.eac-sel-code');
+    var chevron   = root.querySelector('.eac-chevron');
+
+    function pick(code, flag) {
+      selFlag.textContent = flag;
+      selCode.textContent = code;
+      hiddenIn.value = code;
+      close();
+      // Mark selected item
+      root.querySelectorAll('.eac-option').forEach(function (opt) {
+        opt.setAttribute('aria-selected', opt.dataset.code === code ? 'true' : 'false');
+      });
+    }
+
+    function open() {
+      dropdown.classList.remove('hidden');
+      trigger.setAttribute('aria-expanded', 'true');
+      chevron.style.transform = 'rotate(180deg)';
+    }
+
+    function close() {
+      dropdown.classList.add('hidden');
+      trigger.setAttribute('aria-expanded', 'false');
+      chevron.style.transform = '';
+    }
+
+    // Initialise display from the hidden input value (handles edit forms)
+    var initCode = hiddenIn.value || '+256';
+    var initItem = root.querySelector('.eac-option[data-code="' + initCode + '"]');
+    if (initItem) {
+      pick(initCode, initItem.dataset.flag);
+    }
+
+    trigger.addEventListener('click', function (e) {
+      e.stopPropagation();
+      dropdown.classList.contains('hidden') ? open() : close();
+    });
+
+    root.querySelectorAll('.eac-option').forEach(function (opt) {
+      opt.addEventListener('click', function () { pick(opt.dataset.code, opt.dataset.flag); });
+      opt.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(opt.dataset.code, opt.dataset.flag); }
+      });
+    });
+
+    // Close when clicking outside
+    document.addEventListener('click', function (e) {
+      if (!root.contains(e.target)) close();
+    });
+  });
+})();
+</script>
+
+{% endwith %}

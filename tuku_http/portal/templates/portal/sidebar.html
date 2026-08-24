@@ -1,0 +1,114 @@
+<aside class="w-64 bg-slate-900 flex flex-col flex-shrink-0">
+
+  <!-- Logo -->
+  <div class="h-16 flex items-center gap-2.5 px-5 border-b border-slate-800">
+    <div class="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center flex-shrink-0">
+      <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+          d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z"/>
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+          d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10l1 1h11M13 6h5l2 5-1 5"/>
+      </svg>
+    </div>
+    <div>
+      <p class="text-white text-sm font-bold leading-none">TukuRides</p>
+      <p class="text-slate-500 text-xs mt-0.5">Admin Portal</p>
+    </div>
+  </div>
+
+  <!-- Nav -->
+  <nav class="flex-1 px-3 py-5 space-y-0.5 overflow-y-auto">
+
+    {% with url_name=request.resolver_match.url_name %}
+
+    <!-- Home -->
+    <a href="{% url 'portal:dashboard' %}"
+       class="group flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors
+              {% if url_name == 'dashboard' %}bg-indigo-600 text-white{% else %}text-slate-400 hover:bg-slate-800 hover:text-white{% endif %}">
+      <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+          d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+      </svg>
+      Home
+    </a>
+
+    <!-- Riders -->
+    <a href="{% url 'portal:rider_list' %}"
+       class="group flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors
+              {% if url_name == 'rider_list' or url_name == 'rider_create' or url_name == 'rider_update' or url_name == 'rider_delete' %}bg-indigo-600 text-white{% else %}text-slate-400 hover:bg-slate-800 hover:text-white{% endif %}">
+      <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+          d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+      </svg>
+      Riders
+    </a>
+
+    <!-- Tukus -->
+    <a href="{% url 'portal:tuku_list' %}"
+       class="group flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors
+              {% if url_name == 'tuku_list' or url_name == 'tuku_create' or url_name == 'tuku_update' or url_name == 'tuku_delete' %}bg-indigo-600 text-white{% else %}text-slate-400 hover:bg-slate-800 hover:text-white{% endif %}">
+      <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+          d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z"/>
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+          d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10l1 1h11M13 6h5l2 5-1 5"/>
+      </svg>
+      Tukus
+    </a>
+
+    <!-- Payment Methods -->
+    <a href="{% url 'portal:payment_method_list' %}"
+       class="group flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors
+              {% if url_name == 'payment_method_list' or url_name == 'payment_method_create' or url_name == 'payment_method_update' or url_name == 'payment_method_delete' %}bg-indigo-600 text-white{% else %}text-slate-400 hover:bg-slate-800 hover:text-white{% endif %}">
+      <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+          d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
+      </svg>
+      Payment Methods
+    </a>
+
+    <!-- Passengers -->
+    <a href="{% url 'portal:passenger_list' %}"
+       class="group flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors
+              {% if url_name == 'passenger_list' or url_name == 'passenger_create' or url_name == 'passenger_update' or url_name == 'passenger_delete' %}bg-indigo-600 text-white{% else %}text-slate-400 hover:bg-slate-800 hover:text-white{% endif %}">
+      <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+          d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+      </svg>
+      Passengers
+    </a>
+
+
+    <!-- Orders -->
+    <a href="#"
+       class="group flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors
+              {% if url_name == 'orders' %}bg-indigo-600 text-white{% else %}text-slate-400 hover:bg-slate-800 hover:text-white{% endif %}">
+      <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+          d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/>
+      </svg>
+      Orders
+    </a>
+
+    {% endwith %}
+  </nav>
+
+  <!-- User footer -->
+  <div class="border-t border-slate-800 px-4 py-3 flex items-center gap-3">
+    <div class="w-8 h-8 rounded-full bg-indigo-600 flex items-center justify-center text-white text-sm font-bold flex-shrink-0">
+      {{ request.user.name|first|upper }}
+    </div>
+    <div class="flex-1 min-w-0">
+      <p class="text-white text-sm font-medium truncate">{{ request.user.name }}</p>
+      <p class="text-slate-500 text-xs truncate">{{ request.user.phone }}</p>
+    </div>
+    <a href="{% url 'portal:logout' %}" title="Sign out"
+       class="text-slate-500 hover:text-white transition-colors flex-shrink-0">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+          d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+      </svg>
+    </a>
+  </div>
+
+</aside>

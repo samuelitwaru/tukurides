@@ -1,0 +1,177 @@
+{
+  "skill_name": "django-portal-crud",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Add CRUD for the Rider model to the portal. The Rider model has user (OneToOne FK to User), and license_number. Wire it up under the Riders menu in the sidebar.",
+      "expected_output": "RiderForm in forms.py; rider_list, rider_create, rider_update, rider_delete views in views.py; four URL patterns in urls.py; list.html with sortable table and search filter, form.html, delete.html under portal/templates/portal/riders/; sidebar Riders link updated to {% url 'portal:rider_list' %} with correct active-state condition.",
+      "assertions": [
+        {
+          "name": "form_class_created",
+          "description": "portal/forms.py contains a RiderForm class",
+          "type": "file_contains",
+          "file": "tuku_http/portal/forms.py",
+          "contains": "class RiderForm"
+        },
+        {
+          "name": "all_four_views_created",
+          "description": "portal/views.py contains all four CRUD view functions",
+          "type": "file_contains_all",
+          "file": "tuku_http/portal/views.py",
+          "contains": ["def rider_list", "def rider_create", "def rider_update", "def rider_delete"]
+        },
+        {
+          "name": "url_patterns_added",
+          "description": "portal/urls.py contains all four URL patterns with correct names",
+          "type": "file_contains_all",
+          "file": "tuku_http/portal/urls.py",
+          "contains": ["rider_list", "rider_create", "rider_update", "rider_delete"]
+        },
+        {
+          "name": "list_template_exists",
+          "description": "list.html template exists for riders",
+          "type": "file_exists",
+          "file": "tuku_http/portal/templates/portal/riders/list.html"
+        },
+        {
+          "name": "list_template_loads_portal_tags",
+          "description": "list.html loads portal_tags for sort_url/sort_icon",
+          "type": "file_contains",
+          "file": "tuku_http/portal/templates/portal/riders/list.html",
+          "contains": "{% load portal_tags %}"
+        },
+        {
+          "name": "form_template_exists",
+          "description": "form.html template exists for riders",
+          "type": "file_exists",
+          "file": "tuku_http/portal/templates/portal/riders/form.html"
+        },
+        {
+          "name": "delete_template_exists",
+          "description": "delete.html template exists for riders",
+          "type": "file_exists",
+          "file": "tuku_http/portal/templates/portal/riders/delete.html"
+        },
+        {
+          "name": "sidebar_link_updated",
+          "description": "sidebar.html Riders link points to rider_list URL",
+          "type": "file_contains",
+          "file": "tuku_http/portal/templates/portal/sidebar.html",
+          "contains": "portal:rider_list"
+        },
+        {
+          "name": "admin_required_on_views",
+          "description": "All views are protected by @admin_required",
+          "type": "file_contains_all",
+          "file": "tuku_http/portal/views.py",
+          "contains": ["@admin_required\ndef rider_list", "@admin_required\ndef rider_create", "@admin_required\ndef rider_update", "@admin_required\ndef rider_delete"]
+        },
+        {
+          "name": "delete_uses_post",
+          "description": "Delete view checks request.method == POST before deleting",
+          "type": "file_contains",
+          "file": "tuku_http/portal/views.py",
+          "contains": "request.method == 'POST'"
+        },
+        {
+          "name": "django_check_passes",
+          "description": "python manage.py check exits with code 0",
+          "type": "command_succeeds",
+          "command": "cd tuku_http && python manage.py check"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Hook up the Passengers menu in the portal. The Passenger model has user (OneToOne FK to User), otp_verified (BooleanField), otp_code, and otp_expires_at. I want to be able to list, create, edit, and delete passengers from the portal.",
+      "expected_output": "PassengerForm; passenger_list/create/update/delete views; URL patterns; list.html with otp_verified filter (Yes/No dropdown) and search by user name/phone; form.html; delete.html showing the passenger's name and phone; sidebar Passengers link wired up.",
+      "assertions": [
+        {
+          "name": "form_class_created",
+          "description": "PassengerForm exists in forms.py",
+          "type": "file_contains",
+          "file": "tuku_http/portal/forms.py",
+          "contains": "class PassengerForm"
+        },
+        {
+          "name": "boolean_filter_in_list_view",
+          "description": "passenger_list view handles is_available/otp_verified boolean filter",
+          "type": "file_contains",
+          "file": "tuku_http/portal/views.py",
+          "contains": "otp_verified"
+        },
+        {
+          "name": "all_four_views_created",
+          "description": "All four passenger CRUD views exist",
+          "type": "file_contains_all",
+          "file": "tuku_http/portal/views.py",
+          "contains": ["def passenger_list", "def passenger_create", "def passenger_update", "def passenger_delete"]
+        },
+        {
+          "name": "sidebar_passengers_wired",
+          "description": "Sidebar Passengers link points to passenger_list",
+          "type": "file_contains",
+          "file": "tuku_http/portal/templates/portal/sidebar.html",
+          "contains": "portal:passenger_list"
+        },
+        {
+          "name": "django_check_passes",
+          "description": "python manage.py check exits with code 0",
+          "type": "command_succeeds",
+          "command": "cd tuku_http && python manage.py check"
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "I want to manage Orders from the admin portal. The Order model has passenger (FK), tuku (FK, nullable), payment_method (FK, nullable), pickup/destination coordinates and addresses, status (choices: pending/accepted/in_progress/completed/cancelled), fare, and timestamps. Add full CRUD under the Orders sidebar menu.",
+      "expected_output": "OrderForm excluding auto timestamps; order_list view with status dropdown filter and search over addresses/passenger name; sortable table with status badges and coloured chips per status value; form.html; delete.html showing order ID, passenger name, status; sidebar Orders link wired up.",
+      "assertions": [
+        {
+          "name": "form_excludes_timestamps",
+          "description": "OrderForm does not include auto timestamp fields in its fields list",
+          "type": "file_not_contains",
+          "file": "tuku_http/portal/forms.py",
+          "not_contains": "'created_at'"
+        },
+        {
+          "name": "status_filter_in_list_view",
+          "description": "order_list view filters by status",
+          "type": "file_contains",
+          "file": "tuku_http/portal/views.py",
+          "contains": "status"
+        },
+        {
+          "name": "all_four_views_created",
+          "description": "All four order CRUD views exist",
+          "type": "file_contains_all",
+          "file": "tuku_http/portal/views.py",
+          "contains": ["def order_list", "def order_create", "def order_update", "def order_delete"]
+        },
+        {
+          "name": "order_url_patterns",
+          "description": "URL patterns for orders exist",
+          "type": "file_contains",
+          "file": "tuku_http/portal/urls.py",
+          "contains": "orders/"
+        },
+        {
+          "name": "sidebar_orders_wired",
+          "description": "Sidebar Orders link points to order_list",
+          "type": "file_contains",
+          "file": "tuku_http/portal/templates/portal/sidebar.html",
+          "contains": "portal:order_list"
+        },
+        {
+          "name": "django_check_passes",
+          "description": "python manage.py check exits with code 0",
+          "type": "command_succeeds",
+          "command": "cd tuku_http && python manage.py check"
+        }
+      ],
+      "files": []
+    }
+  ]
+}
